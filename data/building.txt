@@ -24,7 +24,7 @@ S1 = Staircase connecting F1-R1 and F2-R1
 S2 = Staircase connecting F2-R1 and F3-R1
 S3 = Staircase connecting F4-R1 and F5-R1
 L1 = Lift 1 (Floors 1 and 2)
-LIFT 2 = Lift 2 (Floors 2, 4 and 5)
+L2 = Lift 2 (Floors 2, 4 and 5)
 
 OBJECTS:
 
