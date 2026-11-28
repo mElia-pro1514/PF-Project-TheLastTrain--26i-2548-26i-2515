@@ -126,9 +126,6 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
             continue;
         }
        if (findRoomTokens(line, starts, floorNum) == ROOMS_PER_FLOOR){
-            if (floorNum < 1 || floorNum > NUM_FLOORS){
-                return false;
-            }
             floorIndex = floorNum - 1;
             if (floorSeen[floorIndex]){
                 return false;        
@@ -192,10 +189,10 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
                 return false;
             }
             score = clampInt(number, 0, 9999);
-        } else if (stringEquals(key, "START_ROOM") && stringEquals(value, "PLAYER_SELECTS")){
-            if (isRoomToken(value)){
-                playerFloor = value[1]-'0';
-                playerRoom = value[4]-'0';
+        }else if(stringEquals(key, "START_ROOM")){
+            if(isRoomToken(value) && value[5]=='\0'){
+                playerFloor = value[1] - '0';
+                playerRoom = value[4] - '0';
             }
         } else if (stringEquals(key, "PASSENGER_RESCUED") ||stringEquals(key, "CAT_RESCUED") ||stringEquals(key, "CABINET_UNLOCKED") ||stringEquals(key, "TRAIN_KEY_COLLECTED") ||stringEquals(key, "FUSE_INSTALLED") ||stringEquals(key, "LIFT_PASS_COLLECTED") ||stringEquals(key, "TRAIN_PREPARED")) {
             bool valueFlag = false;

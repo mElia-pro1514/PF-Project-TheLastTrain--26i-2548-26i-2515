@@ -55,4 +55,7 @@ const int SCORE_LIFT_PASS           = 20;
 const int SCORE_PREPARE_TRAIN       = 100;
 const int SCORE_MISSION_VICTORY     = 100;
 
+//cabnet code added so we not hard code it in verifyCabinetCode();
+const char CABINET_CODE[] = "427"; 
+
 #endif // CONFIG_H
