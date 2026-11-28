@@ -5,35 +5,67 @@
 
 const char CONN_STAIRS = 'S';
 const char CONN_LIFT1  = '1';
-const char CONN_LIFT2  = '2';
-static bool isPair(int f1, int r1, int f2, int r2, int a, int b, int c, int d) {
-    if (f1 == a && r1 == b && f2 == c && r2 == d) return true;
-    if (f1 == c && r1 == d && f2 == a && r2 == b) return true;
+const char  CONN_LIFT2  = '2';
+
+static bool isValidRoom(int floorNum, int roomNum){
+    return floorNum >= 1 && floorNum <= NUM_FLOORS && roomNum >= 1 && roomNum <= ROOMS_PER_FLOOR;
+}
+
+static bool isStairPair(int fromF, int fromR, int toF, int toR){
+    if(fromR!=1 || toR!=1){
+        return false;
+    }
+    int blow=fromF;
+    int above=toF;
+    if(blow>above){
+        blow=toF;
+        above=fromF;
+    }
+    if((blow==1 && above==2) || (blow==2 && above==3) || (blow==4 && above==5)){
+        return true;
+    }
     return false;
 }
 
 static bool isLift1Room(int floorNo, int roomNo) {
     return (floorNo == 1 || floorNo == 2) && (roomNo == 2 || roomNo == 3);
 }
-bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
-                         const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
-                         char& outConnType) {
- outConnType = CONN_NONE;
 
-    if (fromF < 1 || fromF > NUM_FLOORS || toF < 1 || toF > NUM_FLOORS) return false;
-    if (fromR < 1 || fromR > ROOMS_PER_FLOOR || toR < 1 || toR > ROOMS_PER_FLOOR) return false;
+static bool isLift2Room(int floorNo, int roomNo){
+    return roomNo == 4 && (floorNo==2 || floorNo==4 || floorNo==5);
+}
+
+bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],char& outConnType) {
+ outConnType = CONN_NONE;
+    if(horizontalConn==nullptr){
+        return false;
+    }
+    if (fromF < 1 || fromF > NUM_FLOORS || toF < 1 || toF > NUM_FLOORS){
+        return false;
+    } 
+    if (fromR < 1 || fromR > ROOMS_PER_FLOOR || toR < 1 || toR > ROOMS_PER_FLOOR){
+        return false;
+    }
+    if(fromF==toF && fromR==toR){
+        return false;      
+    }
 
     if (fromF == toF) {
-        if (abs(fromR - toR) != 1) return false;
+        if (abs(fromR - toR) != 1){
+            return false;
+        }
         int left = (fromR < toR) ? fromR : toR;
-        char c = horizontalConn[fromF - 1][left - 1];
-        if (c == CONN_NONE || c == CONN_SOLID_WALL) return false;
-        outConnType = c;                  
-        return true;
+        char conn = horizontalConn[fromF - 1][left - 1];
+          if(conn==CONN_DOOR || conn==CONN_WINDOW || conn==CONN_LOCKED_DOOR){
+            outConnType=conn;
+            return true;
+        }
+        if(conn==CONN_SOLID_WALL){
+            outConnType=CONN_SOLID_WALL;
+        }
+        return false;
     }
-    if (isPair(fromF, fromR, toF, toR, 1, 1, 2, 1) ||
-        isPair(fromF, fromR, toF, toR, 2, 1, 3, 1) ||
-        isPair(fromF, fromR, toF, toR, 4, 1, 5, 1)) {
+    if (isStairPair(fromF, fromR, toF, toR)){
         outConnType = CONN_STAIRS;
         return true;
     }
@@ -41,22 +73,22 @@ bool isDirectlyConnected(int fromF, int fromR, int toF, int toR,
         outConnType = CONN_LIFT1;
         return true;
     }
-    if (isPair(fromF, fromR, toF, toR, 2, 4, 4, 4) ||
-        isPair(fromF, fromR, toF, toR, 4, 4, 5, 4) ||
-        isPair(fromF, fromR, toF, toR, 2, 4, 5, 4)) {
+    if (isLift2Room(fromF,fromR) && isLift2Room(toF, toR)){
         outConnType = CONN_LIFT2;
         return true;
     }
 
     return false;
 }
+
 bool canTraverse(int targetFloor, int targetRoom, char connType,
                  const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                  int emergencyTripsLeft, bool lift2Operational) {
-    (void)targetFloor;
-    (void)targetRoom;
+    if(!isValidRoom(targetFloor, targetRoom)){
+        return false;
+    }
 
-    if (connType == CONN_NONE || connType == CONN_SOLID_WALL) return false;
+    if (connType == CONN_SOLID_WALL) return false;
 
     if (connType == CONN_LOCKED_DOOR) {
         return hasItem(inventory, inventoryCount, ENT_MASTER_KEY);
@@ -69,28 +101,38 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,
         return hasItem(inventory, inventoryCount, ENT_EMERGENCY_CARD)
                && emergencyTripsLeft > 0;
     }
-    return true;
+    if(connType == CONN_DOOR |connType == CONN_WINDOW ||connType == CONN_STAIRS ||connType == CONN_LIFT1) {
+        return true;
+    }
+
+    return false;
 }
 void applyResourceDelta(int& energy, int& time, int deltaEnergy, int deltaTime) {
     energy = clampInt(energy + deltaEnergy, 0, MAX_ENERGY);
     time   = clampInt(time + deltaTime, 0, MAX_TIME);
 }
 void applyScoreDelta(int& score, int deltaScore) {
-    score = score + deltaScore;
+    score = clampInt(score+deltaScore, 0, 9999);
 }
 bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, char itemSymbol) {
+     if(inventory==nullptr || inventoryCount<0 || inventoryCount>MAX_INVENTORY_CAPACITY){
+        return false;
+    }
     for (int i = 0; i < inventoryCount; i++) {
         if (inventory[i] == itemSymbol) return true;
     }
     return false;
 }
 bool addItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol) {
-    if (inventoryCount >= MAX_INVENTORY_CAPACITY) return false;
+    if (inventoryCount >= MAX_INVENTORY_CAPACITY || inventoryCount<0||inventory==nullptr) return false;
     inventory[inventoryCount] = itemSymbol;
     inventoryCount++;
     return true;
 }
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, char itemSymbol) {
+    if (inventoryCount>MAX_INVENTORY_CAPACITY || inventoryCount<=0|| inventory==nullptr|| itemSymbol == ENT_NONE){
+        return false;
+    }
     int pos = -1;
     for (int i = 0; i < inventoryCount; i++) {
         if (inventory[i] == itemSymbol) {
@@ -98,10 +140,13 @@ bool removeItem(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, cha
             break;
         }
     }
-    if (pos == -1) return false;
+    if (pos == -1){
+        return false;
+    }
     for (int j = pos; j < inventoryCount - 1; j++) {
         inventory[j] = inventory[j + 1];
     }
     inventoryCount--;
+     inventory[inventoryCount] = ENT_NONE;
     return true;
 }
