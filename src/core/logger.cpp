@@ -131,10 +131,33 @@ static bool isKnownSymbol(char symbol){
 bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom,int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, const bool objectives[NUM_OBJECTIVES], int emergencyTripsLeft,
 const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
 const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {
+    if (filename == nullptr || filename[0] == '\0' || inventory == nullptr ||
+        objectives == nullptr || roomEntities == nullptr || entityCounts == nullptr ||
+        inventoryCount < 0 || inventoryCount > MAX_INVENTORY_CAPACITY ||
+        playerFloor < 1 || playerFloor > NUM_FLOORS ||
+        playerRoom < 1 || playerRoom > ROOMS_PER_FLOOR ||
+        energy < 0 || energy > MAX_ENERGY || time < 0 || time > MAX_TIME ||
+        score < 0 || score > 9999 || emergencyTripsLeft < 0 || emergencyTripsLeft > 3){
+        return false;
+    }
+    for (int i = 0; i < inventoryCount; i++){
+        if (!isKnownSymbol(inventory[i])) return false;
+    }
+    for (int f = 0; f < NUM_FLOORS; f++){
+        for (int r = 0; r < ROOMS_PER_FLOOR; r++){
+            if (entityCounts[f][r] < 0 || entityCounts[f][r] > MAX_ENTITIES_PER_ROOM){
+                return false;
+            }
+            for (int e = 0; e < entityCounts[f][r]; e++){
+                if (!isKnownSymbol(roomEntities[f][r][e])) return false;
+            }
+        }
+    }
+
     ofstream file(filename);
+    if (!file) return false;
     file<<"--------------------------------------------"<<endl;
     file<<"PLAYER LOCATION :"<<endl<<endl;
-    if (!file) return false;
     file << "PLAYER_FLOOR: " << playerFloor << endl;
     file << "PLAYER_ROOM: " << playerRoom << endl;
     file<<"--------------------------------------------"<<endl;
@@ -150,7 +173,7 @@ const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {
     for (int i = 0; i < inventoryCount; i++) {
         file << inventory[i];
     }
-    file<<"--------------------------------------------"<<endl;
+    file<<"\n--------------------------------------------"<<endl;
     file<<endl;
     file<<"OBJECTIVES: "<<endl;
     for (int i = 0; i < NUM_OBJECTIVES; i++) {
@@ -222,7 +245,7 @@ int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {
     char value[MAX_LINE_LEN];
     while(file.getline(line, MAX_LINE_LEN)){
         if(!splitLine(line, key, value)){
-            return false;
+            continue;
         }
         int f = 0;
         int r = 0;
@@ -273,6 +296,9 @@ int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {
             }
         }
         else if (stringEquals(key, "OBJECTIVES")) {
+            if (value[0] == '\0'){
+                continue;
+            }
             if(seenLegacyObjectives || objectiveFlagCount > 0){
                 return false;
             }
@@ -404,7 +430,7 @@ void writeGameSummaryReport(const char* filename,
     } else {
         file << "Outcome: Session ended before the mission was completed." << endl;
     }
-    
+
     file<<"--------------------------------------------"<<endl;
     file<<endl<<"Session Audit:"<<endl;
     if(actionLogCount==0){

@@ -469,7 +469,7 @@
                 }
             }else if(stringEquals(words[0], "board") && count==1){
                 if(playerFloor==5 && playerRoom==2 && objectives[OBJ_TRAIN_KEY] &&
-                    objectives[OBJ_PASSENGER_RESCUED] && objectives[OBJ_CAT_SECURED])
+                    objectives[OBJ_PASSENGER_RESCUED] && objectives[OBJ_CAT_SECURED] && objectives[OBJ_FUSE_INSTALLED])
                 {
                     if(!objectives[OBJ_TRAIN_PREPARED]){
                         objectives[OBJ_TRAIN_PREPARED]=true;
@@ -486,6 +486,27 @@
                                             energy, time, score, inventory, inventoryCount,
                                             objectives, emergencyTripsLeft, roomEntities, entityCounts);
                 setGameMessage(accepted ? "Game saved." : "Could not save the game.");
+            }else if(stringEquals(words[0], "load") && count==1){
+                accepted=loadGameStateFromFile("out/savegame.txt", playerFloor, playerRoom,
+                                               energy, time, score, inventory, inventoryCount,
+                                               objectives, emergencyTripsLeft, roomEntities, entityCounts);
+                setGameMessage(accepted ? "Game loaded." : "Could not load the save file.");
+            }else if(stringEquals(words[0], "goals") && count==1){
+                clearScreen();
+                renderObjectivesChecklist(objectives);
+                cout << "\nPress Enter to return to the game." << flush;
+                char pauseLine[128];
+                if (!cin.getline(pauseLine, sizeof(pauseLine))){
+                    if (cin.eof()){
+                        cin.clear();
+                        running = false;
+                    }else{
+                        cin.clear();
+                        cin.ignore(10000, '\n');
+                    }
+                }
+                setGameMessage("Objective checklist viewed.");
+                accepted=true;
             }else if(stringEquals(words[0], "help") && count==1){
                 setGameMessage("Use the commands listed in the COMMANDS section.");
                 accepted=true;

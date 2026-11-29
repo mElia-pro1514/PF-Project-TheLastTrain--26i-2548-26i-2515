@@ -319,7 +319,7 @@ void renderObjectList(){
 void renderCommandHelp(){
     printBoxLine(" COMMANDS");
     printBoxLine("  move <F> <R>   inspect   collect <sym>   use <sym>");
-    printBoxLine("  unlock <code>   board   save   help   quit");
+    printBoxLine("  unlock <code>   board   save   load   goals   help   quit");
     printBorder('-');
 }
 

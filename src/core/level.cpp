@@ -1,12 +1,20 @@
 #include "level.h"
+#include "physics.h"
 #include "util.h"       
 #include <fstream>
 using namespace std;
 // Modular implementation using primitive arrays for map parsing and verification
 static bool isRoomToken(const char* s){
+    if (s == nullptr || s[0] == '\0' || s[1] == '\0' || s[2] == '\0' ||
+        s[3] == '\0' || s[4] == '\0'){
+        return false;
+    }
     return s[0] == 'F' && s[1] >= '1' && s[1] <= '0' + NUM_FLOORS && s[2] == '-' && s[3] == 'R' && s[4] >= '1' && s[4] <= '0' + ROOMS_PER_FLOOR;
 }
-static int findRoomTokens(const char* line, int start[], int& floorNum){    
+static int findRoomTokens(const char* line, int start[], int& floorNum){
+    if (line==nullptr || start==nullptr){
+        return 0;
+    }    
     int found = 0;
     for(int i=0; line[i]!='\0'; i++){
         if(isRoomToken(&line[i]) && found<ROOMS_PER_FLOOR)        {
@@ -139,7 +147,10 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
             expectItems = true;
         }
     }
-    return floorsSeen == NUM_FLOORS; 
+    if (file.bad() || (file.fail() && !file.eof())){
+        return false;
+    }
+    return floorsSeen == NUM_FLOORS && !expectItems;
 }
 
 bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft){
@@ -226,18 +237,14 @@ bool validateStartingRoom(int startFloor, int startRoom,const char horizontalCon
     if (startRoom<1 || startRoom>ROOMS_PER_FLOOR){
         return false;
     }
-    int i=startFloor-1;
-    int j=startRoom-1;
-    if(j>0){
-        char left = horizontalConn[i][j-1];
-        if (left==CONN_DOOR || left==CONN_WINDOW){
-            return true;
-        }
-    }
-    if(j<ROOMS_PER_FLOOR-1){
-        char right=horizontalConn[i][j];
-        if (right==CONN_DOOR || right==CONN_WINDOW){
-            return true;
+    for (int floorNo = 1; floorNo <= NUM_FLOORS; floorNo++){
+        for (int roomNo = 1; roomNo <= ROOMS_PER_FLOOR; roomNo++){
+            char connection = CONN_NONE;
+            if (isDirectlyConnected(startFloor, startRoom, floorNo, roomNo,
+                                    horizontalConn, connection) &&
+                connection != CONN_LOCKED_DOOR){
+                return true;
+            }
         }
     }
     return false;
