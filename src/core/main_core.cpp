@@ -3,7 +3,7 @@
 #include "logger.h"
 #include "viewer_iface.h"
 #include <iostream>
-
+using namespace std;
 int main() {
     // Player State Primitives
     int playerFloor = 1;
@@ -28,19 +28,39 @@ int main() {
     const char* initStateFile = "data/initial-state.txt";
 
     if (!loadBuildingMap(mapFile, horizontalConn, roomEntities, entityCounts)) {
-        std::cerr << "Error: Could not load " << mapFile << "\n";
+        cerr << "Error: Could not load " << mapFile << "\n";
         return 1;
     }
 
     if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score,
                           inventory, inventoryCount, objectives, emergencyTripsLeft)) {
-        std::cerr << "Error: Could not load " << initStateFile << "\n";
+        cerr << "Error: Could not load " << initStateFile << "\n";
         return 1;
     }
 
-    std::cout << "===========================================\n";
-    std::cout << " THE LAST TRAIN - SIMULATION INITIALIZED   \n";
-    std::cout << "===========================================\n";
+        if(playerFloor==0 || playerRoom==0) {
+            while(true){
+                cout<<"===========================================================\n\n";
+                cout<<"\tWelcome to Our Game!...\n";
+                cout<<"\tT H E   L A S T   T R A I N\n";
+                cout<<"===========================================================\n\n";
+                cout<<"Choose starting floor and room (example: 1 1): ";
+                if(!(cin>>playerFloor>>playerRoom)){
+                    if(cin.eof()){
+                    return 0;
+                    }
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    cout<<"Enter two numbers.\n";
+                    continue;
+                }
+                if(validateStartingRoom(playerFloor, playerRoom, horizontalConn)){
+                    break;
+                }
+                cout<<"That room is invalid or has no exit. Try again.\n";
+            }
+            cin.ignore(10000, '\n');
+        }
 
     runSimulation(playerFloor, playerRoom, energy, time, score,
                   inventory, inventoryCount, objectives, emergencyTripsLeft,

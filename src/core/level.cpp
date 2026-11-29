@@ -178,12 +178,12 @@ bool loadInitialState(const char* filename,int& playerFloor, int& playerRoom,int
             if (!parseIntValue(value, number)){
                 return false;         
             }
-            energy = clampInt(number, 1, MAX_ENERGY);
+            energy = clampInt(number, 0, MAX_ENERGY);
         } else if (stringEquals(key, "INITIAL_TIME")){
             if (!parseIntValue(value, number)){
                 return false;
             }
-            time = clampInt(number, 1, MAX_TIME);
+            time = clampInt(number, 0, MAX_TIME);
         } else if (stringEquals(key, "INITIAL_SCORE")){
             if (!parseIntValue(value, number)){
                 return false;
@@ -243,8 +243,7 @@ bool validateStartingRoom(int startFloor, int startRoom,const char horizontalCon
     return false;
 }
 
-const char* getEntityName(char entitySymbol)
-{
+const char* getEntityName(char entitySymbol){
     if(entitySymbol== ENT_MASTER_KEY){ 
         return "Master Key";
     }

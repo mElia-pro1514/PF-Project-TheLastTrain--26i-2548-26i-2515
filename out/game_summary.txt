@@ -1,0 +1,85 @@
+===== THE LAST TRAIN: GAME SUMMARY =====
+Result           : DEFEAT
+Final Score      : 220
+Remaining Energy : 50 / 100
+Remaining Time   : 0 / 50
+
+Completed Objective Checklist:
+[X] Master Key collected
+[X] Clue Digit 4 found
+[X] Clue Digit 2 found
+[X] Clue Digit 7 found
+[X] Cabinet unlocked
+[X] Train Key acquired
+[X] Fuse collected
+[X] Fuse installed
+[X] Lift Pass collected
+[X] Lift 2 active
+[X] Passenger rescued
+[X] Cat Carrier collected
+[ ] Cat secured
+[ ] Train prepared and boarded
+Objectives completed: 12 / 14
+Outcome: Mission failed, Time ran out.
+
+Session Audit:
+move 1 2 | OK | F1-R2 | Energy: 97 | Time: 48 | Score: 0
+collect < | OK | F1-R2 | Energy: 96 | Time: 47 | Score: 10
+move 2 2 | OK | F2-R2 | Energy: 92 | Time: 44 | Score: 10
+move 2 1 | OK | F2-R1 | Energy: 90 | Time: 43 | Score: 10
+move 3 1 | OK | F3-R1 | Energy: 88 | Time: 42 | Score: 10
+move 32 | REJECTED | F3-R1 | Energy: 88 | Time: 42 | Score: 10
+move 3 2 | OK | F3-R2 | Energy: 85 | Time: 40 | Score: 10
+inspect | OK | F3-R2 | Energy: 84 | Time: 39 | Score: 20
+collect * | OK | F3-R2 | Energy: 83 | Time: 38 | Score: 20
+move 3 3 | OK | F3-R3 | Energy: 80 | Time: 36 | Score: 20
+move 3 4 | OK | F3-R4 | Energy: 78 | Time: 35 | Score: 20
+inspect | OK | F3-R4 | Energy: 77 | Time: 34 | Score: 20
+use * | OK | F3-R4 | Energy: 76 | Time: 33 | Score: 40
+collect ( | OK | F3-R4 | Energy: 75 | Time: 32 | Score: 60
+move 2 4 | REJECTED | F3-R4 | Energy: 75 | Time: 32 | Score: 60
+move 3 3 | OK | F3-R3 | Energy: 73 | Time: 31 | Score: 60
+move 3 2 | OK | F3-R2 | Energy: 70 | Time: 29 | Score: 60
+move 3 1 | OK | F3-R1 | Energy: 67 | Time: 27 | Score: 60
+move 1 1 | REJECTED | F3-R1 | Energy: 67 | Time: 27 | Score: 60
+move 2 1 | OK | F2-R1 | Energy: 65 | Time: 26 | Score: 60
+move 2 2 | OK | F2-R2 | Energy: 63 | Time: 25 | Score: 60
+move 1 3 | OK | F1-R3 | Energy: 59 | Time: 22 | Score: 60
+move 1 4 | OK | F1-R4 | Energy: 57 | Time: 21 | Score: 60
+collect ) | OK | F1-R4 | Energy: 82 | Time: 21 | Score: 60
+collect ) | OK | F1-R4 | Energy: 100 | Time: 21 | Score: 60
+move 1 3 | OK | F1-R3 | Energy: 98 | Time: 20 | Score: 60
+move 2 3 | OK | F2-R3 | Energy: 94 | Time: 17 | Score: 60
+collect # | REJECTED | F2-R3 | Energy: 94 | Time: 17 | Score: 60
+collect \ | OK | F2-R3 | Energy: 100 | Time: 17 | Score: 60
+move 2 4 | OK | F2-R4 | Energy: 98 | Time: 16 | Score: 60
+mov 4 4 | REJECTED | F2-R4 | Energy: 98 | Time: 16 | Score: 60
+move 4 4 | OK | F4-R4 | Energy: 94 | Time: 13 | Score: 60
+move 4 3 | OK | F4-R3 | Energy: 92 | Time: 12 | Score: 60
+inspect | OK | F4-R3 | Energy: 91 | Time: 11 | Score: 70
+move 4 4 | OK | F4-R4 | Energy: 89 | Time: 10 | Score: 70
+move 5 4 | OK | F5-R4 | Energy: 85 | Time: 7 | Score: 70
+collect & | OK | F5-R4 | Energy: 85 | Time: 22 | Score: 70
+move 5 3 | OK | F5-R3 | Energy: 82 | Time: 20 | Score: 70
+collect @ | OK | F5-R3 | Energy: 81 | Time: 19 | Score: 70
+move 5 2 | OK | F5-R2 | Energy: 79 | Time: 18 | Score: 70
+move 5 1 | OK | F5-R1 | Energy: 77 | Time: 17 | Score: 70
+inspect  | OK | F5-R1 | Energy: 76 | Time: 16 | Score: 80
+unlock 427 | OK | F5-R1 | Energy: 75 | Time: 15 | Score: 120
+move 4 1 | OK | F4-R1 | Energy: 73 | Time: 14 | Score: 120
+move 4 2 | OK | F4-R2 | Energy: 70 | Time: 12 | Score: 120
+collect % | OK | F4-R2 | Energy: 69 | Time: 11 | Score: 120
+collect $ | OK | F4-R2 | Energy: 68 | Time: 10 | Score: 120
+move 4 1 | OK | F4-R1 | Energy: 65 | Time: 8 | Score: 120
+use % | OK | F4-R1 | Energy: 64 | Time: 7 | Score: 220
+move 5 1 | OK | F5-R1 | Energy: 62 | Time: 6 | Score: 220
+move 5 2 | OK | F5-R2 | Energy: 60 | Time: 5 | Score: 220
+move 5 3 | OK | F5-R3 | Energy: 58 | Time: 4 | Score: 220
+move 5 4move 5 2 | REJECTED | F5-R3 | Energy: 58 | Time: 4 | Score: 220
+move 5 2 | OK | F5-R2 | Energy: 56 | Time: 3 | Score: 220
+move 5 1 | OK | F5-R1 | Energy: 54 | Time: 2 | Score: 220
+board | REJECTED | F5-R1 | Energy: 54 | Time: 2 | Score: 220
+move 5 2 | OK | F5-R2 | Energy: 52 | Time: 1 | Score: 220
+board | REJECTED | F5-R2 | Energy: 52 | Time: 1 | Score: 220
+baord | REJECTED | F5-R2 | Energy: 52 | Time: 1 | Score: 220
+move 5 3 | OK | F5-R3 | Energy: 50 | Time: 0 | Score: 220

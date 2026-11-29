@@ -17,8 +17,7 @@
     if(fromFloor==toFloor || !(islift2Floor(fromFloor)) || !(islift2Floor(toFloor))){
         return false;
     }
-    return lift2Operational || emergencyTripsLeft>0; //yes In your simulator's Lift 2 movement code, the deduction should follow this logic: if (!lift2Operational){    emergencyTripsLeft--;} Only deduct after canUseLift2() has confirmed that the journey is allowed.
-
+    return lift2Operational || emergencyTripsLeft>0;
     }
 
     bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount){

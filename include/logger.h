@@ -24,4 +24,10 @@ void writeGameSummaryReport(const char* filename,
                             int score, int remainingEnergy, int remainingTime,
                             const bool objectives[NUM_OBJECTIVES], bool victory);
 
+
+void logAction(const char* command, bool accepted,
+               int playerFloor, int playerRoom,
+               int energy, int time, int score);
+void freeActionLog();
+
 #endif // LOGGER_H

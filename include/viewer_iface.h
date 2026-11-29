@@ -6,13 +6,26 @@
 // Terminal Visualization using primitive variables
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score,
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
-                     int emergencyTripsLeft);
+                     int emergencyTripsLeft, bool lift2Operational);
 
 void renderRoomDetails(int floor, int room,
                        const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                        int entityCount);
 
-void renderAsciiBuilding(int playerFloor, int playerRoom);
+void renderAsciiBuilding(int playerFloor, int playerRoom,
+                         const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+                         const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]);
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]);
 
+
+
+// NEW for our game desgine  
+void renderObjectList();
+void renderCommandHelp();
+void renderScreen(int playerFloor, int playerRoom, int energy, int time, int score,
+                  const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
+                  int emergencyTripsLeft,
+                  const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+                  const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR],
+                  const char* message, bool lift2Operational, bool showPrompt);
 #endif // VIEWER_IFACE_H

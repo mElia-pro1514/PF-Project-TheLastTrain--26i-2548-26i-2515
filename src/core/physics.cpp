@@ -101,7 +101,7 @@ bool canTraverse(int targetFloor, int targetRoom, char connType,
         return hasItem(inventory, inventoryCount, ENT_EMERGENCY_CARD)
                && emergencyTripsLeft > 0;
     }
-    if(connType == CONN_DOOR |connType == CONN_WINDOW ||connType == CONN_STAIRS ||connType == CONN_LIFT1) {
+    if(connType == CONN_DOOR || connType == CONN_WINDOW ||connType == CONN_STAIRS ||connType == CONN_LIFT1) {
         return true;
     }
 
