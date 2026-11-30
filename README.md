@@ -2,12 +2,40 @@
   <h1>🎲</h1>
   <h1>THE LAST TRAIN</h1>
   <p>
-    <strong>A Command-Based C++17 Rescue &amp; Exploration Simulation</strong>
+    A Command-Based C++17 Rescue &amp; Exploration Simulation
     <br />
     Navigate a multi-floor building, manage limited energy and time, solve security puzzles, and complete rescue objectives before the last train departs.
   </p>
 
   
+</div>
+
+
+
+
+
+<div align="center">
+<h2>Contributors</h2>
+
+This project exists thanks to all the people who contribute. [[Contribute](https://github.com/mElia-pro1514/PF-Project-TheLastTrain--26i-2548-26i-2515/graphs/contributors)].
+
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://github.com/mElia-pro1514">
+        <img src="https://github.com/mElia-pro1514.png" width="64" height="64" alt="mElia-pro1514" />
+      </a>
+      <br />
+    </td>
+    <td align="center">
+    <a href="https://github.com/i262515-ammar">
+      <img src="https://github.com/i262515-ammar.png" width="64" height="64" alt="i262515-ammar" /></b>
+    </a>
+    <br />
+   </td>
+ </tr>
+</table>
 </div>
 
 ---
